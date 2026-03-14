@@ -3,8 +3,7 @@
 This repository contains a Flask-based web application designed for the bakery industry. Using the **YOLO (You Only Look Once)** model, the application identifies bakery items (like Croissants, Muffins, and Bread Sticks) and automatically calculates the total price based on detected items.
 
 <div align="center">
-    <img src="./img1.jpg" width="80%" height="auto" alt="Bakery Detection Result">
-    <p><i>Example: Automated detection and pricing for bakery items.</i></p>
+    <img src="./bakery_receipt.png" width="80%" height="auto" 
 </div>
 
 ---
