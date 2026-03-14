@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Price Detection System</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f5f5dc, #d2b48c);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #5d4037;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px; /* เพิ่มพื้นที่ให้น่าเชื่อถือ */
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px; /* ขยายกล่องให้กว้างขึ้นเล็กน้อย */
+            width: 90%;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #5d4037;
+            font-size: 2.5em; /* ขยายหัวข้อหลักให้ใหญ่เด่นชัด */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .upload-section {
+            border: 3px dashed #bcaaa4;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            background-color: #fffaf0;
+        }
+
+        label {
+            font-size: 1.4em; /* ขยายตัวหนังสือตรงคำสั่งเลือกรูป */
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+            font-size: 1.1em; /* ขยายตัวหนังสือในปุ่มเลือกไฟล์ */
+        }
+
+        /* ขยายปุ่มกดให้ใหญ่และคลิกง่าย */
+        input[type="submit"], .switch-btn {
+            background-color: #8d6e63;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 1.3em; 
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        input[type="submit"]:hover, .switch-btn:hover {
+            background-color: #5d4037;
+            transform: scale(1.05);
+        }
+
+        h2 {
+            font-size: 1.8em; /* ขยายหัวข้อผลลัพธ์ */
+            margin-top: 25px;
+        }
+
+        #output-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none; 
+        }
+
+        #download-link {
+            display: none;
+            margin-top: 20px;
+            color: #8d6e63;
+            font-weight: bold;
+            font-size: 1.2em; /* ขยายลิงก์ดาวน์โหลด */
+            text-decoration: underline;
+        }
+
+        .footer-nav {
+            margin-top: 35px;
+            border-top: 2px solid #ddd;
+            padding-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bakery Price Detection System</h1>
+        
+        <div class="upload-section">
+            <form id="upload-form" action="/object-detection/" method="post" enctype="multipart/form-data">
+                <label for="image">Select Bakery Image:</label>
+                <input type="file" id="image" name="image" accept="image/*" required><br>
+                <input type="submit" value="Calculate Price">
+            </form>
+        </div>
+
+        <h2>Detection Result:</h2>
+        <img id="output-image" src="" alt="Processed Image">
+        <br>
+        <a id="download-link" href="" download="bakery_receipt.png">Download Receipt</a>
+        
+        <div class="footer-nav">
+            <a href="/video" class="switch-btn">
+                Switch to Live Camera
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('upload-form').onsubmit = async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const response = await fetch('/object-detection/', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+
+                const outputImage = document.getElementById('output-image');
+                outputImage.src = url;
+                outputImage.style.display = 'inline-block';
+
+                const downloadLink = document.getElementById('download-link');
+                downloadLink.href = url;
+                downloadLink.style.display = 'inline-block';
+            } else {
+                console.error('Failed to process image');
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Live Price Scanner</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            /* เปลี่ยนพื้นหลังเป็นโทนสีน้ำตาล-ครีม อบอุ่นแบบเบเกอรี่ */
+            background: linear-gradient(135deg, #e6dada, #274046); 
+            background: linear-gradient(135deg, #f5f5dc, #d2b48c);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #5d4037;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .video-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        img {
+            border: 8px solid #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            height: auto;
+            background-color: #000;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #8d6e63;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .back-btn:hover {
+            background-color: #5d4037;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Bakery Live Price Scanner</h1>
+    
+    <div class="video-container">
+        <img id="video" src="/video_feed" alt="Video Feed">
+    </div>
+
+    <a href="/" class="back-btn">← Back to Image Upload</a>
+</body>
+</html>
