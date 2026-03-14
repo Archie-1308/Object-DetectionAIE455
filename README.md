@@ -1,50 +1,32 @@
-# Object Detection Flask Application
+# Bakery Object Detection & Automated Pricing
 
-This repository contains a Flask-based web application for object detection using the YOLO (You Only Look Once) model. The application can process images and video streams, detecting objects and displaying the results.
+This repository contains a Flask-based web application designed for the bakery industry. Using the **YOLO (You Only Look Once)** model, the application identifies bakery items (like Croissants, Muffins, and Bread Sticks) and automatically calculates the total price based on detected items.
 
 <div align="center">
-    <img src="./img1.jpg" width="60%" height="auto">
+    <img src="./img1.jpg" width="80%" height="auto" alt="Bakery Detection Result">
+    <p><i>Example: Automated detection and pricing for bakery items.</i></p>
 </div>
 
-## Features
+---
 
-- Upload an image and get the detected objects highlighted.
-- Real-time object detection from a video stream.
+## 🌟 Features
 
-## Requirements
+- **Automated Pricing:** Detects bakery items and calculates the total price in THB.
+- **Image Upload:** Upload photos of bakery trays to get an instant receipt breakdown.
+- **Real-time Detection:** Process video streams for fast-paced checkout counters.
+- **YOLO Powered:** High-speed and accurate detection using the Ultralytics framework.
 
-- Python 3.6+
-- Flask
-- ultralytics
-- numpy
-- pillow
-- opencv-python
-- werkzeug
+## 🛠️ Requirements
 
-## Setup
+- **Python 3.8+**
+- **Flask:** For the web interface.
+- **Ultralytics (YOLO):** For the object detection engine.
+- **OpenCV-Python:** For image processing.
+- **Pillow & Numpy:** For data handling.
 
-1. Clone the repository:
+## 🚀 Setup & Installation
 
+1. **Clone the repository:**
 ```bash
-git clone https://github.com/givkashi/Object-Detection-Yolo-Flask.git
-cd Object-Detection-Yolo-Flask
-```
-
-2. Download the YOLO weights from [[here](https://github.com/ultralytics/ultralytics)] and place them in the object_detection directory.
-
-3. Running the Application
-To start the Flask application, run:
-```bash
-python app.py
-```
-The application will be available at http://localhost:8000.
-
-Usage
-Image Upload
-1. Open your browser and navigate to http://localhost:8000.
-2. Upload an image file.
-3. The application will process the image and display the detected objects.
-
-Real-time Video Detection
-1. Open your browser and navigate to http://localhost:8000/video.
-2. The application will start the webcam and display the real-time object detection.
+git clone [https://github.com/Archie-1308/Object-DetectionAIE455.git](https://github.com/Archie-1308/Object-DetectionAIE455.git)
+cd Object-DetectionAIE455
